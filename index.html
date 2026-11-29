@@ -852,9 +852,12 @@
     <div class="container">
       <h2 class="section-title">Method</h2>
       <div class="method-figure">
-        <img src="images/framework.png" alt="Method overview of SPAWN">
+        <img src="images/framework.png" alt="Overview of SPAWN">
         <p class="figure-caption">
-          <strong>Method overview.</strong> At each rollout step, the context memory is reconstituted from the memory cache and passed through the encoder, autoregressive diffusion transformer, and decoder to produce the next chunk. At specified injection chunks, we replace the anchor slot of the context memory with a concept latent before encoding, which introduces the concept into the scene. Once the injection window ends, we restore the original anchor; even so, the concept persists in subsequent chunks. For clarity, the figure shows a reduced context size and a single replaced slot.
+          <strong>Overview of SPAWN.</strong>
+          <strong>(a)</strong> Given an input frame and a concept described by text or an image, we use an image editing model to place the concept in a panorama of the scene. The crop at the spawn direction is encoded as the concept latent <em>z<sub>c</sub></em>.
+          <strong>(b)</strong> We temporarily replace the anchor slots in the context memory with <em>z<sub>c</sub></em>, which leads the frozen world model to render the concept into the scene without any training.
+          <strong>(c)</strong> After a short injection window, the original anchors return, yet the concept persists in the model's memory and reappears when the camera revisits it.
         </p>
       </div>
     </div>
